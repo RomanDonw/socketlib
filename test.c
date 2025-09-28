@@ -6,10 +6,12 @@ int main(void)
 {
     Socket s = socket_open(Stream, TCP);
 
-    socket_connect(s, "77.222.40.238", 80);
+    socket_connect(s, "127.0.0.1", 80);
 
-    const char *get_request = "GET / HTTP/1.0\r\nHost: evolationstudios.ru\r\n\r\n";
+    const char *get_request = "GET / HTTP/1.0\r\nHost: localhost\r\n\r\n";
     socket_send(s, get_request, strlen(get_request));
+
+    Sleep(10);
 
     char read_buff[1024];
 
